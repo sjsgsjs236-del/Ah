@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CBT Inversion Test</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:20px;}
+.box { background:#fff; padding:20px; border-radius:8px; max-width:500px; margin:auto;}
+button { padding:10px 20px; margin-top:15px; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Q1. Choose the correct sentence:</h3>
+
+<input type="radio" name="q1" value="A"> Seldom I have seen such honesty.<br><br>
+<input type="radio" name="q1" value="B"> Seldom have I seen such honesty.<br><br>
+<input type="radio" name="q1" value="C"> Seldom I saw such honesty.<br><br>
+<input type="radio" name="q1" value="D"> Seldom did I seen such honesty.<br><br>
+
+<button onclick="check()">Submit</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function check(){
+ let ans = document.querySelector('input[name="q1"]:checked');
+ if(!ans){
+   alert("Please select an option");
+   return;
+ }
+ if(ans.value === "B"){
+   document.getElementById("result").innerHTML = "✔ Correct Answer!";
+   document.getElementById("result").className="correct";
+ } else {
+   document.getElementById("result").innerHTML = "❌ Wrong Answer!";
+   document.getElementById("result").className="wrong";
+ }
+}
+</script>
+
+</body>
+</html>
